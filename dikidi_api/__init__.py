@@ -16,7 +16,7 @@ dikidi-api — Python библиотека для Dikidi (салоны крас�
 from .client import AsyncDikidiClient, SyncDikidiClient
 from .exceptions import DikidiError, AuthError, ApiError
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "AsyncDikidiClient",
