@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dikidi-api"
+description = "Unofficial Python library for Dikidi (beauty salon booking platform API). Based on reverse-engineered real browser requests."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+version = "0.1.0"
+authors = [
+    { name = "Aleksandr Bevz", email = "as-bivz@yandex.ru" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+    "httpx >= 0.28",
+]
+urls = { Homepage = "https://github.com/asbevz/dikidi-api", Source = "https://github.com/asbevz/dikidi-api" }
+
+[tool.hatch.build.targets.sdist]
+include = ["/dikidi_api"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["dikidi_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["dikidi_api/tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that hit the live Dikidi API (require .env)",
+]
+
+[dependency-groups]
+dev = [
+    "pytest >= 8",
+    "pytest-asyncio >= 0.24",
+    "python-dotenv >= 1.0",
+]
