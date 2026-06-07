@@ -1,7 +1,6 @@
 .env
 .qwen
 QWEN.md
-AGENTS.md
 .idea
 sniffed_requests.json
 
